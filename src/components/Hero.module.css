@@ -1,0 +1,218 @@
+.hero {
+  min-height: 100vh;
+  padding: 100px 2rem 60px;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+}
+
+.container {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Left decorative S-curve ── */
+.decorLeft {
+  position: absolute;
+  left: 24px;
+  top: 38%;
+  transform: translateY(-50%);
+  z-index: 1;
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* ── Purple teardrop blob ── */
+.purpleBlob {
+  position: absolute;
+  top: 88px;
+  right: 44px;
+  width: 50px;
+  height: 70px;
+  background: #7B2FBE;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  z-index: 1;
+  animation: floatSlow 4.5s ease-in-out infinite 1s;
+}
+
+/* ── Headline wrapper with name tags ── */
+.headlineWrapper {
+  position: relative;
+  margin-bottom: 1.8rem;
+  display: inline-block;
+}
+
+/* ── Green border box around entire headline ── */
+.greenBox {
+  border: 2px solid #4CAF50;
+  border-radius: 6px;
+  padding: 28px 48px 32px;
+  display: inline-block;
+  position: relative;
+  background: transparent;
+}
+
+/* ── Headline text ── */
+.headline {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.4rem, 5.8vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #1a1a1a;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.headline em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ── Floating name tags ── */
+.nameTagAdarsh {
+  position: absolute;
+  top: 28%;
+  left: 55%;
+  background: #E8473F;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 20px;
+  white-space: nowrap;
+  animation: floatTag 3.5s ease-in-out infinite;
+  z-index: 10;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(232,71,63,0.3);
+}
+
+.nameTagRoshan {
+  position: absolute;
+  top: 10%;
+  right: -70px;
+  background: #7B2FBE;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 20px;
+  white-space: nowrap;
+  animation: floatTag 4s ease-in-out infinite 0.6s;
+  z-index: 10;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(123,47,190,0.3);
+}
+
+/* ── Subtitle ── */
+.subtitle {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  color: #777;
+  line-height: 1.8;
+  max-width: 500px;
+  margin: 0 auto 3rem;
+  font-weight: 300;
+}
+
+/* ── Avatar row — organic staggered heights ── */
+.avatarRow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0 20px;
+}
+
+.avatarWrap {
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.09);
+  margin: 0 -7px;
+  flex-shrink: 0;
+  animation: popIn 0.5s ease forwards;
+  opacity: 0;
+  transition: transform 0.3s ease;
+  position: relative;
+  cursor: pointer;
+}
+
+/* Staggered vertical positions */
+.avatarWrap:nth-child(1) { transform: translateY(10px);  }
+.avatarWrap:nth-child(2) { transform: translateY(-14px); }
+.avatarWrap:nth-child(3) { transform: translateY(6px);   }
+.avatarWrap:nth-child(4) { transform: translateY(-8px);  }
+.avatarWrap:nth-child(5) { transform: translateY(12px);  }
+.avatarWrap:nth-child(6) { transform: translateY(-10px); }
+.avatarWrap:nth-child(7) { transform: translateY(4px);   }
+.avatarWrap:nth-child(8) { transform: translateY(-6px);  }
+
+.avatarWrap:hover {
+  transform: translateY(-14px) scale(1.1) !important;
+  z-index: 10;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #f5f5f5;
+}
+
+/* ── Peach blob ── */
+.peachBlob {
+  position: absolute;
+  bottom: -80px;
+  right: -60px;
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(248,187,180,0.38) 0%, transparent 65%);
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── Scroll reveal animations ── */
+.animatable {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.animatable.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.animatable:nth-child(1) { transition-delay: 0.05s; }
+.animatable:nth-child(2) { transition-delay: 0.2s;  }
+.animatable:nth-child(3) { transition-delay: 0.35s; }
+
+/* ── Keyframes ── */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+@keyframes floatTag {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.75); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .hero { padding: 90px 1.25rem 50px; }
+  .decorLeft { display: none; }
+  .nameTagAdarsh, .nameTagRoshan { display: none; }
+  .headline { font-size: 2rem; }
+  .greenBox { padding: 18px 20px 22px; }
+  .avatarRow { flex-wrap: wrap; gap: 8px; }
+  .avatarWrap { margin: 0 !important; }
+  .avatarWrap:nth-child(n) { transform: none; }
+  .purpleBlob { width: 36px; height: 50px; right: 14px; }
+}

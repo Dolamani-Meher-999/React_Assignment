@@ -1,0 +1,272 @@
+/* ── Features Section ── */
+.features {
+  width: 100%;
+  padding: 80px 0 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* ── Each Frame row ── */
+.frame {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 80px;
+  gap: 60px;
+}
+
+.frameReverse {
+  flex-direction: row-reverse;
+}
+
+/* ── Text blocks ── */
+.bodyA, .bodyB {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Title block ── */
+.titleBlock {
+  position: relative;
+  display: inline-block;
+}
+
+/* ── Heading: Gerbil → Syne, 56px regular ── */
+.heading {
+  font-family: 'Gerbil', sans-serif;
+  font-weight: 400;
+  font-size: clamp(32px, 3.5vw, 56px);
+  line-height: 1.35;
+  color: #000;
+  margin: 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Green pill: sits BEHIND "today" / "See" word ── */
+/* Rectangle 657: border-radius 100px, bg #D7EEDD */
+.greenPill {
+  position: absolute;
+  width: 200px;
+  height: 60px;
+  border-radius: 100px;
+  background: #D7EEDD;
+  /* behind "today" — second line, end */
+  bottom: 8px;
+  right: -10px;
+  z-index: 1;
+}
+
+.greenPillB {
+  position: absolute;
+  width: 160px;
+  height: 60px;
+  border-radius: 100px;
+  background: #D7EEDD;
+  /* behind "See" — first line, start */
+  top: 4px;
+  left: -6px;
+  z-index: 1;
+}
+
+/* ── Yellow underline: Vector 5, 3px #FFC250 ── */
+.yellowUnderline {
+  position: absolute;
+  width: 70%;
+  height: 3px;
+  background: #FFC250;
+  border-radius: 2px;
+  bottom: -6px;
+  left: 0;
+  z-index: 3;
+}
+
+.yellowUnderlineB {
+  position: absolute;
+  width: 70%;
+  height: 3px;
+  background: #FFC250;
+  border-radius: 2px;
+  bottom: -6px;
+  right: 0;
+  left: auto;
+  z-index: 3;
+}
+
+/* ── Body text: Satoshi → DM Sans, 24px regular ── */
+.bodyText {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  font-size: clamp(14px, 1.4vw, 20px);
+  line-height: 1.7;
+  color: #000;
+  margin: 8px 0 0 0;
+}
+
+/* ── Read more row ── */
+.readMoreRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.readMoreRow:hover .readMoreLine {
+  width: 180px;
+}
+
+/* Satoshi Medium 20px → DM Sans 500 */
+.readMoreText {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: clamp(14px, 1.2vw, 20px);
+  color: #000;
+  white-space: nowrap;
+}
+
+/* Arrow 4: 144px, 1px solid #000 */
+.readMoreLine {
+  display: inline-block;
+  width: 100px;
+  height: 1px;
+  background: #000;
+  transition: width 0.3s ease;
+  flex-shrink: 0;
+}
+
+/* ── Circle image: 600x600 border-radius 500px ── */
+.circleImgWrap {
+  width: clamp(260px, 35vw, 480px);
+  height: clamp(260px, 35vw, 480px);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.circleImg {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Decorative triangles ── */
+.redTriangleTopRight {
+  position: absolute;
+  top: 10px;
+  right: -6px;
+  width: 0;
+  height: 0;
+  border-left: 36px solid transparent;
+  border-bottom: 36px solid transparent;
+  border-top: 36px solid #E8473F;
+  border-right: 36px solid #E8473F;
+  z-index: 3;
+}
+
+.redTriangleBottomLeft {
+  position: absolute;
+  bottom: 20px;
+  left: 10px;
+  width: 0;
+  height: 0;
+  border-right: 46px solid transparent;
+  border-top: 46px solid transparent;
+  border-bottom: 46px solid #E8473F;
+  border-left: 46px solid #E8473F;
+  z-index: 3;
+}
+
+/* Pink blur blob */
+.pinkBlob {
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 220px;
+  height: 220px;
+  background: rgba(255, 32, 32, 0.1);
+  border-radius: 50%;
+  filter: blur(50px);
+  z-index: 0;
+}
+
+/* Name tags */
+.nameTagKeshav {
+  position: absolute;
+  top: -14px;
+  right: 30px;
+  background: #E8473F;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+  z-index: 10;
+  animation: floatTag 4s ease-in-out infinite;
+}
+
+.nameTagAdarsh {
+  position: absolute;
+  top: 32%;
+  left: -16px;
+  background: #E8473F;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+  z-index: 10;
+  animation: floatTag 3.5s ease-in-out infinite 0.5s;
+}
+
+/* ── Wavy red line between sections ── */
+.wavySeparator {
+  width: 100%;
+  padding: 0 80px;
+  opacity: 0.5;
+}
+
+/* ── Scroll animations ── */
+.animatable {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.animatable.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes floatTag {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .frame { padding: 0 40px; gap: 40px; }
+}
+
+@media (max-width: 768px) {
+  .features { gap: 60px; padding: 60px 0; }
+  .frame, .frameReverse { flex-direction: column; padding: 0 24px; gap: 32px; }
+  .circleImgWrap { width: 280px; height: 280px; margin: 0 auto; }
+  .heading { font-size: 28px; }
+  .bodyText { font-size: 15px; }
+  .nameTagKeshav, .nameTagAdarsh { display: none; }
+  .greenPill, .greenPillB { width: 120px; height: 46px; }
+}
